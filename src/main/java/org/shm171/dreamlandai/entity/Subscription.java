@@ -15,8 +15,11 @@ import java.time.LocalDateTime;
 @Table(name="subscription")
 public class Subscription {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="account_id")
+    private Long id;
+
     @OneToOne
+    @MapsId
     @JoinColumn(name="account_id")
     private Account accountId;
     @Column(name="plan")

@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 @Mapper(componentModel = "spring")
 public interface SubscriptionMapper {
     @BeanMapping(nullValueMappingStrategy = NullValueMappingStrategy.RETURN_DEFAULT)
+    @Mapping(target="id",ignore = true)
     @Mapping(target="accountId",expression="java(dto.getAccount())")
     //到时候用户订阅的时候需要加上
     @Mapping(target="expiresAt",ignore = true)
